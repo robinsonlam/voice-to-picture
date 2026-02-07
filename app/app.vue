@@ -63,7 +63,7 @@
         >
           <img 
             :src="image.urls.small" 
-            :alt="image.alt_description || searchQuery"
+            :alt="image.alt_description || `Image of ${searchQuery}`"
             class="w-full h-64 object-cover"
           />
           <div class="p-3">
@@ -144,6 +144,11 @@ const toggleVoiceRecognition = () => {
 
 const searchImages = async (query: string) => {
   if (!query.trim()) return
+  
+  if (!config.public.unsplashAccessKey) {
+    error.value = 'Unsplash API key not configured. Please set NUXT_PUBLIC_UNSPLASH_ACCESS_KEY environment variable.'
+    return
+  }
   
   loading.value = true
   error.value = ''
