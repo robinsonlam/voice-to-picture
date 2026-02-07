@@ -23,6 +23,10 @@ A Vue3 Nuxt app that lets you search for child-friendly images using your voice!
 # Install dependencies
 npm install
 
+# Create .env file with your Unsplash API key
+cp .env.example .env
+# Edit .env and add your Unsplash API key from https://unsplash.com/developers
+
 # Start dev server
 npm run dev
 
@@ -32,6 +36,17 @@ npm run build
 # Generate static site for GitHub Pages
 npm run generate
 ```
+
+## Configuration
+
+To use this app, you need an Unsplash API access key:
+
+1. Sign up at [Unsplash Developers](https://unsplash.com/developers)
+2. Create a new application
+3. Copy your Access Key
+4. Add it to your `.env` file or GitHub repository secrets (for deployment)
+
+For GitHub Pages deployment, add your Unsplash API key as a repository secret named `UNSPLASH_ACCESS_KEY`.
 
 ## Tech Stack
 

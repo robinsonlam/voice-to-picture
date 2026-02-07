@@ -91,6 +91,7 @@ interface UnsplashImage {
   }
 }
 
+const config = useRuntimeConfig()
 const isListening = ref(false)
 const searchQuery = ref('')
 const images = ref<UnsplashImage[]>([])
@@ -151,7 +152,7 @@ const searchImages = async (query: string) => {
   try {
     const safeQuery = encodeURIComponent(query)
     const response = await fetch(
-      `https://api.unsplash.com/search/photos?query=${safeQuery}&per_page=20&content_filter=high&client_id=vd2sG9-kH9qUjNXRpkB_5fSp4kJRLQGo8bKdpBOE0oI`
+      `https://api.unsplash.com/search/photos?query=${safeQuery}&per_page=20&content_filter=high&client_id=${config.public.unsplashAccessKey}`
     )
 
     if (!response.ok) {

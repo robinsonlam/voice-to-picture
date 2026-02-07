@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       
       - name: Generate static site
+        env:
+          NUXT_PUBLIC_UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: npm run generate
       
       - name: Upload artifact
